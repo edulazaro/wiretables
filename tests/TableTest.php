@@ -87,6 +87,28 @@ class TableTest extends TestCase
         $this->assertStringContainsString('M19.5 13.5 12 21', $desc);
     }
 
+    public function test_a_header_hint_says_what_the_column_holds_outside_the_sort_button(): void
+    {
+        $plain = Blade::render('<x-wiretable.th hint="Quotes sent in the period">Quoted</x-wiretable.th>');
+        $sorted = Blade::render('<x-wiretable.th sortable="date" sort="" direction="" hint="When it starts">Date</x-wiretable.th>');
+        $none = Blade::render('<x-wiretable.th>Quoted</x-wiretable.th>');
+        $actions = Blade::render('<x-wiretable.th actions hint="Ignored" />');
+
+        $this->assertStringContainsString('<span class="wtb-th-hinted">', $plain);
+        $this->assertStringContainsString('aria-label="Quotes sent in the period"', $plain);
+        $this->assertStringContainsString('x-teleport="body"', $plain);
+        $this->assertStringContainsString('x-anchor.bottom.offset.6="$refs.hint"', $plain);
+        $this->assertStringContainsString('role="tooltip" class="wtb-hint-panel">Quotes sent in the period</span>', $plain);
+        $this->assertStringContainsString("\$event.pointerType === 'mouse'", $plain);
+        $this->assertMatchesRegularExpression('/<\/button>\s*<span x-data="\{ open: false \}" class="wtb-hint"/', $sorted);
+        $this->assertSame(2, substr_count($sorted, '<button'));
+        $this->assertStringNotContainsString('wtb-hint', $none);
+        $this->assertMatchesRegularExpression('/<th class="wtb-th"\s*>Quoted<\/th>/', $none);
+        $this->assertStringNotContainsString('wtb-hint', $actions);
+        $this->assertStringContainsString('class="wtb-hint ml-1"', Blade::render('<x-wiretable.hint text="Without VAT" class="ml-1" />'));
+        $this->assertSame('', trim(Blade::render('<x-wiretable.hint />')));
+    }
+
     public function test_the_first_cell_links_opens_in_place_or_just_names(): void
     {
         $link = Blade::render('<x-wiretable.primary title="Gala" subtitle="ana@acme.test" href="/p/1">On 8 Oct</x-wiretable.primary>');

@@ -242,6 +242,22 @@ A `menu-item` is a link with `href` and a button otherwise (`wire:click`, `x-on:
 
 ## Lists without column headers
 
+## Column hints
+
+A header whose name does not say enough takes a `hint`: a "?" beside its text that shows what the column holds.
+
+```blade
+<x-wiretable.th shrink hint="Quotes sent in the period, whatever happened to them later">Quoted</x-wiretable.th>
+```
+
+It opens on hover with a mouse, on keyboard focus and on a tap, and closes on leaving, on Escape or on a click elsewhere. The text is moved to `<body>` and anchored to the "?", as the row menu, so a table that scrolls does not clip it. On a sortable header the "?" sits beside the sort button, never inside it. The "?" adds about 20 px to its column: on a narrow screen, check that the table still fits.
+
+The "?" is a component of its own, for anything else that needs explaining, a cell or a label:
+
+```blade
+<x-wiretable.hint text="Without VAT" />
+```
+
 When each record reads as a card rather than a row of columns (a title with badges, a muted line, a status on the right), or for a grid of cards, use [wirelist](https://github.com/edulazaro/wirelist): built on this package, with the same look, menu, load more and themes.
 
 ## Options
@@ -259,6 +275,7 @@ When each record reads as a card rather than a row of columns (a title with badg
 | | `actions` | The narrow last column; its text is for screen readers only ("Actions" by default) |
 | | `align` | `right` for figures and amounts |
 | | `sortable`, `sort`, `direction`, `method` | Header sorting, above |
+| | `hint` | What the column holds, behind a "?", above |
 | `x-wiretable.td` | `hide`, `shrink`, `actions`, `align` | The same as its column's header |
 | | `label` | What the cell is, shown above it when the table stacks |
 | `x-wiretable.primary` | `title`, `subtitle`, `href`, `action`, `navigate` | The record, above (`navigate` adds `wire:navigate`); slots `leading` and default |
@@ -268,6 +285,7 @@ When each record reads as a card rather than a row of columns (a title with badg
 | `x-wiretable.menu-item` | `href`, `danger` | A link or a button; slot `leading` for an icon |
 | `x-wiretable.menu-separator` | | A line between groups |
 | `x-wiretable.load-more` | `show`, `method` | The "Load more" button, while there is more |
+| `x-wiretable.hint` | `text` | A "?" showing the text on hover, focus or a tap; nothing without text |
 
 Any other attribute (`class`, `wire:key`, `data-*`) lands on the element.
 

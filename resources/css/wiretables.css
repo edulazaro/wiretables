@@ -39,6 +39,9 @@
     --wtb-menu-line-height: calc(1.25 / 0.875);
     --wtb-menu-z-index: 40;
     --wtb-menu-icon-size: 18px;
+    --wtb-hint-width: 16rem;
+    --wtb-hint-font-size: 0.75rem;
+    --wtb-hint-icon-size: 16px;
     --wtb-head-font-weight: 500;
     --wtb-head-text-transform: none;
     --wtb-head-letter-spacing: normal;
@@ -70,6 +73,8 @@
     --wtb-menu-bg: var(--wtb-bg);
     --wtb-menu-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
     --wtb-menu-item-hover: color-mix(in oklab, var(--wtb-text) 4%, transparent);
+    --wtb-hint-bg: var(--wtb-text);
+    --wtb-hint-text: var(--wtb-bg);
     --wtb-danger: #dc2626;
     --wtb-accent: var(--wire-accent);
     --wtb-accent-text: #ffffff;
@@ -475,6 +480,75 @@
 }
 
 .wtb-menu-panel[x-cloak] {
+    display: none !important;
+}
+
+/* =========================================================
+   Column hints: a "?" beside a header's text saying what the
+   column holds. It opens on hover, focus or a tap; the text is
+   moved to <body>, as the row menu, so a scrolling table does
+   not clip it.
+   ========================================================= */
+.wtb-th-hinted {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.wtb-hint {
+    display: inline-flex;
+}
+
+.wtb-hint-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: -4px;
+    padding: 4px;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--wtb-faint);
+    font: inherit;
+    cursor: help;
+}
+
+.wtb-hint-trigger:focus-visible {
+    outline: 2px solid var(--wtb-head-strong);
+    outline-offset: -2px;
+}
+
+@media (hover: hover) {
+    .wtb-hint-trigger:hover {
+        color: var(--wtb-head-strong);
+    }
+}
+
+.wtb-hint-icon {
+    display: block;
+    width: var(--wtb-hint-icon-size);
+    height: var(--wtb-hint-icon-size);
+}
+
+.wtb-hint-panel {
+    z-index: var(--wtb-menu-z-index);
+    max-width: var(--wtb-hint-width);
+    padding: 8px 12px;
+    border-radius: var(--wtb-menu-radius);
+    background: var(--wtb-hint-bg);
+    color: var(--wtb-hint-text);
+    box-shadow: var(--wtb-menu-shadow);
+    font-family: var(--wtb-font);
+    font-size: var(--wtb-hint-font-size);
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: normal;
+    text-align: left;
+    text-transform: none;
+    white-space: normal;
+}
+
+.wtb-hint-panel[x-cloak] {
     display: none !important;
 }
 
