@@ -60,6 +60,22 @@ jobs:
             }
             ksort($majors);
 
+            // The newest PHP each Laravel major supports, read from the support table
+            // in the Laravel docs (releases.md: "| 12 | 8.2 - 8.5 | ..."), so an older
+            // major never runs on a PHP it was not made for: Laravel 11 and 12 on PHP
+            // 8.6 fail inside the framework itself (its session handler). The docs of
+            // the newest major list every major; master is the fallback. A major the
+            // table leaves out, or a table that cannot be read, gets no ceiling.
+            $newest = max(array_keys($majors));
+            $docs = @file_get_contents("https://raw.githubusercontent.com/laravel/docs/{$newest}.x/releases.md")
+                ?: (@file_get_contents("https://raw.githubusercontent.com/laravel/docs/master/releases.md") ?: "");
+            preg_match_all("/^\|\s*(\d+)\s*\|\s*\d+\.\d+\s*-\s*(\d+\.\d+)\s*\|/m", $docs, $rows, PREG_SET_ORDER);
+            $maxPhpFor = [];
+            foreach ($rows as $row) {
+                $maxPhpFor[(int) $row[1]] = $row[2];
+            }
+            fwrite(STDERR, "Newest PHP per Laravel major: " . json_encode($maxPhpFor) . PHP_EOL);
+
             $include = [];
             foreach ($majors as $major => $phpConstraint) {
                 preg_match("/(\d+\.\d+)/", $phpConstraint, $m);
@@ -72,6 +88,10 @@ jobs:
 
                 foreach ($phpVersions as $php) {
                     if (version_compare($php, $minPhp, "<")) {
+                        continue;
+                    }
+
+                    if (isset($maxPhpFor[$major]) && version_compare($php, $maxPhpFor[$major], ">")) {
                         continue;
                     }
 
